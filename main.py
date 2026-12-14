@@ -9,8 +9,9 @@ from os import environ, makedirs
 from os.path import join
 
 HOLIDAY = (
-    "National Almost Day: celebrate one thing you nearly did "
-    "— send the draft, book the class, eat the good cheese."
+    "National Almost Day: do one thing you nearly did — send the "
+    "draft, book the class, eat the good cheese you were saving "
+    "for a better day."
 )
 
 
