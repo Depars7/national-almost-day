@@ -1,22 +1,25 @@
-"""Write the tiny holiday line to entry.txt.
+"""Emit today's tiny invented holiday.
 
-The holiday text is fixed: no input, no randomness, no network.
-Running this twice produces byte-identical output.
-The output directory comes from MAKEFUN_OUTPUT_DIR when set,
-and defaults to /output, where the grader reads entry.txt.
+Almost counts today: the draft sent, the class booked, the
+good cheese finally eaten instead of saved for a better day.
+One fixed line, written identically on every single run.
 """
 
-import os
+from os import environ, makedirs
+from os.path import join
 
-LINE = "National Almost Day: celebrate one thing you nearly did — send the draft, book the class, eat the good cheese."
+HOLIDAY = (
+    "National Almost Day: celebrate one thing you nearly did "
+    "— send the draft, book the class, eat the good cheese."
+)
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+def celebrate() -> None:
+    target_dir = environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    makedirs(target_dir, exist_ok=True)
+    with open(join(target_dir, "entry.txt"), "w", encoding="utf-8") as sink:
+        sink.write(HOLIDAY)
 
 
 if __name__ == "__main__":
-    main()
+    celebrate()
